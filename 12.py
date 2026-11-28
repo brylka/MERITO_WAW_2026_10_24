@@ -10,7 +10,7 @@ X, y = iris.data, iris.target
 
 # 2. PODZIAŁ NA ZBIÓR TRENINGOWY I TESTOWY
 X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.3, random_state=42
+    X, y, test_size=0.3, stratify=y, random_state=42
 )
 
 # 3. UTWORZENIE I TRENOWANIE MODELU XGBoost
