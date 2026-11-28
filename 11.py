@@ -1,6 +1,8 @@
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.datasets import load_iris
 from sklearn.model_selection import train_test_split, cross_val_score
+import matplotlib.pyplot as plt
+import numpy as np
 
 iris = load_iris()
 X, y = iris.data, iris.target
@@ -34,3 +36,16 @@ for n_trees in n_trees_range:
 print("Wyniki dla różnej ilości drzew:")
 for i, n in enumerate(n_trees_range):
     print(f"n={n:4d} Train={train_scores[i]:.4f} Test={test_scores[i]:.4f} CV={cv_means[i]:.4f} (+/- {cv_stds[i]:.4f})")
+
+cv_means = np.array(cv_means)
+cv_stds = np.array(cv_stds)
+
+plt.figure(figsize=(10,6))
+plt.plot(n_trees_range, train_scores, color='blue', marker='o', label="Treningowa")
+plt.plot(n_trees_range, test_scores, color='red', marker='s', label="Testowa")
+plt.plot(n_trees_range, cv_means, color='magenta', marker='d', label="CV")
+plt.fill_between(n_trees_range, cv_means - cv_stds, cv_means + cv_stds, color='magenta', alpha=0.2, label="CV +/- std")
+plt.xscale('log')
+plt.grid(True)
+plt.legend()
+plt.show()
