@@ -12,10 +12,10 @@ X, y = iris.data, iris.target
 # print(iris)
 
 # podział na dane treningowe i testowe
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, stratify=y, random_state=42)
 # , stratify=y
 # pojedyncze drzewo decyzyjne
-dt_classifier = DecisionTreeClassifier(max_depth=3,
+dt_classifier = DecisionTreeClassifier(max_depth=None,
                                        min_samples_split=3,
                                        random_state=42)
 dt_classifier.fit(X_train, y_train)
@@ -23,7 +23,7 @@ dt_classifier.fit(X_train, y_train)
 # las losowych drzew decyzyjnych
 rf_classifier = RandomForestClassifier(
                                     n_estimators=100,
-                                    max_depth=3,
+                                    max_depth=None,
                                     min_samples_split=3,
                                     bootstrap=True,
                                     oob_score=True,
@@ -31,17 +31,21 @@ rf_classifier = RandomForestClassifier(
                                     random_state=42)
 rf_classifier.fit(X_train, y_train)
 
+dt_train = dt_classifier.score(X_train, y_train)
 dt_test = dt_classifier.score(X_test, y_test)
 dt_cv = cross_val_score(dt_classifier, X, y, cv=10)
 
 print("Pojedyncze drzewo: ")
+print(f"Dokładność treningowa: {dt_train:.4f}")
 print(f"Dokładność testowa: {dt_test:.4f}")
 print(f"CV średnia: {dt_cv.mean():.4f} (+/- {dt_cv.std():.4f})")
 
+rf_train = rf_classifier.score(X_train, y_train)
 rf_test = rf_classifier.score(X_test, y_test)
 rf_cv = cross_val_score(rf_classifier, X, y, cv=10)
 
 print("Las losowy: ")
+print(f"Dokładność treningowa: {rf_train:.4f}")
 print(f"Dokładność testowa: {rf_test:.4f}")
 print(f"CV średnia: {rf_cv.mean():.4f} (+/- {rf_cv.std():.4f})")
 
