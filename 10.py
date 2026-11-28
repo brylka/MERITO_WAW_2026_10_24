@@ -36,14 +36,14 @@ dt_cv = cross_val_score(dt_classifier, X, y, cv=10)
 
 print("Pojedyncze drzewo: ")
 print(f"Dokładność testowa: {dt_test:.4f}")
-print(f"CV średnia: {dt_cv.mean():.4f}")
+print(f"CV średnia: {dt_cv.mean():.4f} (+/- {dt_cv.std():.4f})")
 
 rf_test = rf_classifier.score(X_test, y_test)
 rf_cv = cross_val_score(rf_classifier, X, y, cv=10)
 
 print("Las losowy: ")
 print(f"Dokładność testowa: {rf_test:.4f}")
-print(f"CV średnia: {rf_cv.mean():.4f}")
+print(f"CV średnia: {rf_cv.mean():.4f} (+/- {rf_cv.std():.4f})")
 
 
 
