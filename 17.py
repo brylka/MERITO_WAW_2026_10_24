@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 # Generowanie zbiorów o różnych rozmiarach
-sizes = [1000, 5000, 10000, 25000, 50000]
+sizes = [1000, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000]
 n_features = 50
 n_classes = 5
 
