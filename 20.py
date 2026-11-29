@@ -1,5 +1,5 @@
 import xgboost as xgb
-from sklearn.datasets import load_iris
+from sklearn.datasets import load_iris, load_digits
 from sklearn.model_selection import train_test_split, GridSearchCV
 from sklearn.tree import DecisionTreeClassifier
 import matplotlib.pyplot as plt
@@ -7,13 +7,13 @@ import numpy as np
 import pandas as pd
 
 # 1. WCZYTANIE DANYCH
-iris = load_iris()
+iris = load_digits()
 X, y = iris.data, iris.target
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
 
 # 2. DEFINICJA PARAMETRÓW
 param_grid = {
-    'max_depth': [3, 4, 5, 6],
+    'max_depth': [2, 3, 4, 5, 6],
     'n_estimators': [10,20,50,100,200,500,1000]
     # 'min_samples_split': [2, 5, 10, 15]
 }
