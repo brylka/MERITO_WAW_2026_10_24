@@ -1,3 +1,4 @@
+import xgboost as xgb
 from sklearn.datasets import load_iris
 from sklearn.model_selection import train_test_split, GridSearchCV
 from sklearn.tree import DecisionTreeClassifier
@@ -12,12 +13,13 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_
 
 # 2. DEFINICJA PARAMETRÓW
 param_grid = {
-    'max_depth': [2, 3, 4, 5, 6],
-    'min_samples_split': [2, 5, 10, 15]
+    'max_depth': [3, 4, 5, 6],
+    'n_estimators': [10,20,50,100,200,500,1000]
+    # 'min_samples_split': [2, 5, 10, 15]
 }
 
 # 3. GRIDSEARCHCV
-model = DecisionTreeClassifier(random_state=42)
+model = xgb.XGBClassifier(random_state=42)
 grid_search = GridSearchCV(
     estimator=model,
     param_grid=param_grid,
@@ -41,7 +43,7 @@ plt.figure(figsize=(10, 6))
 pivot_table = results.pivot_table(
     values='mean_test_score',
     index='param_max_depth',
-    columns='param_min_samples_split'
+    columns='param_n_estimators'
 )
 
 # Rysowanie heatmapy
@@ -51,7 +53,7 @@ plt.colorbar(im, label='Accuracy')
 # Ustawienia osi
 plt.xticks(range(len(pivot_table.columns)), pivot_table.columns)
 plt.yticks(range(len(pivot_table.index)), pivot_table.index)
-plt.xlabel('min_samples_split', fontsize=12)
+plt.xlabel('n_estimators', fontsize=12)
 plt.ylabel('max_depth', fontsize=12)
 plt.title('GridSearchCV - Heatmapa wyników\n(zielone = lepsze, czerwone = gorsze)', fontsize=14)
 
@@ -73,7 +75,7 @@ plt.figure(figsize=(12, 6))
 results_sorted = results.sort_values('mean_test_score', ascending=False).head(10)
 
 # Tworzenie etykiet
-labels = [f"depth={row['param_max_depth']}\nsplit={row['param_min_samples_split']}"
+labels = [f"depth={row['param_max_depth']}\nsplit={row['param_n_estimators']}"
           for _, row in results_sorted.iterrows()]
 
 # Wykres słupkowy
@@ -111,12 +113,12 @@ axes[0].set_title('Wpływ max_depth na wyniki', fontsize=13)
 axes[0].grid(True, alpha=0.3)
 axes[0].fill_between(depth_scores.index, depth_scores.values, alpha=0.3)
 
-# Wykres 2: Wpływ min_samples_split
-split_scores = results.groupby('param_min_samples_split')['mean_test_score'].mean()
+# Wykres 2: Wpływ n_estimators
+split_scores = results.groupby('param_n_estimators')['mean_test_score'].mean()
 axes[1].plot(split_scores.index, split_scores.values, 'o-', linewidth=2, markersize=8, color='green')
-axes[1].set_xlabel('min_samples_split', fontsize=12)
+axes[1].set_xlabel('n_estimators', fontsize=12)
 axes[1].set_ylabel('Średnia accuracy', fontsize=12)
-axes[1].set_title('Wpływ min_samples_split na wyniki', fontsize=13)
+axes[1].set_title('Wpływ n_estimators na wyniki', fontsize=13)
 axes[1].grid(True, alpha=0.3)
 axes[1].fill_between(split_scores.index, split_scores.values, alpha=0.3, color='green')
 
